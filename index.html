@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Biblioteca Comunitaria Estudiantil</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Biblioteca Comunitaria</h1>
+            <p>Comparte y descarga material de estudio</p>
+        </header>
+
+        <!-- Sección de subida de archivos -->
+        <section class="upload-section">
+            <h2>📤 Subir material</h2>
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label for="fileTitle">Título del material:</label>
+                    <input type="text" id="fileTitle" required 
+                           placeholder="Ej: Apuntes de Matemáticas">
+                </div>
+                
+                <div class="form-group">
+                    <label for="fileDescription">Descripción:</label>
+                    <textarea id="fileDescription" rows="3" 
+                              placeholder="Describe brevemente el contenido..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fileCategory">Categoría:</label>
+                    <select id="fileCategory">
+                        <option value="Matemáticas">Matemáticas</option>
+                        <option value="Física">Física</option>
+                        <option value="Química">Química</option>
+                        <option value="Programación">Programación</option>
+                        <option value="Literatura">Literatura</option>
+                        <option value="Historia">Historia</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fileInput">Seleccionar archivo PDF:</label>
+                    <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt,.ppt,.pptx" required>
+                </div>
+                
+                <button type="submit" class="btn-upload">Subir Material</button>
+            </form>
+            <div id="uploadStatus"></div>
+        </section>
+
+        <!-- Filtros y búsqueda -->
+        <section class="filter-section">
+            <input type="text" id="searchInput" placeholder="🔍 Buscar material...">
+            <select id="categoryFilter">
+                <option value="todos">Todas las categorías</option>
+                <option value="Matemáticas">Matemáticas</option>
+                <option value="Física">Física</option>
+                <option value="Química">Química</option>
+                <option value="Programación">Programación</option>
+                <option value="Literatura">Literatura</option>
+                <option value="Historia">Historia</option>
+                <option value="Otros">Otros</option>
+            </select>
+        </section>
+
+        <!-- Lista de materiales -->
+        <section class="library-section">
+            <h2>📖 Materiales disponibles</h2>
+            <div id="filesList" class="files-grid">
+                <!-- Los archivos se cargarán dinámicamente aquí -->
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
